@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.data/
+output/
+.venv/
+__pycache__/
+engine/models/
+*.pyc
+*.log
+.env*
+.cache/
+artifacts/
