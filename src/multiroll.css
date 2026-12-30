@@ -1,0 +1,401 @@
+.mr-roll {
+  --mr-mint: #8de7c6;
+  --mr-line: #39464d;
+  --mr-well: #151d21;
+  --mr-panel: #222c30;
+  --mr-muted: #acbdc4;
+  --mr-bar: 25px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--mr-panel);
+  border: 1px solid var(--mr-line);
+  border-radius: 10px;
+  outline: none;
+  color: #e0e9ed;
+  color-scheme: dark;
+  font:
+    12px/1.4 'Segoe UI',
+    'Microsoft Yahei UI',
+    sans-serif;
+  user-select: none;
+  container-type: inline-size;
+}
+.mr-roll.mr-full {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.mr-roll button,
+.mr-set,
+.mr-tools,
+.mr-set label,
+.mr-overview,
+.mr-vertical,
+.mr-status,
+.mr-tracks,
+.mr-track {
+  display: flex;
+  align-items: center;
+}
+.mr-roll button {
+  color: var(--mr-muted);
+  justify-content: center;
+  height: 29px;
+  min-width: 29px;
+  line-height: 1;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  border-radius: 5px;
+  padding: 0;
+  cursor: pointer;
+}
+.mr-roll button:disabled {
+  opacity: 0.31;
+  cursor: default;
+}
+.mr-roll button:hover:not(:disabled) {
+  color: #fff;
+  background: #405059;
+}
+.mr-roll button:focus-visible {
+  outline: 1px solid var(--mr-mint);
+  outline-offset: -1px;
+}
+.mr-roll button svg,
+.mr-set label svg,
+.mr-vertical > svg {
+  width: 15px;
+  height: 15px;
+}
+.mr-tools,
+.mr-tracks,
+.mr-help,
+.mr-overview,
+.mr-status {
+  flex: none;
+}
+.mr-tools {
+  flex-wrap: wrap;
+  gap: 5px 0;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--mr-line);
+}
+.mr-set {
+  padding: 0 6px;
+  gap: 2px;
+}
+.mr-set + .mr-set {
+  border-left: 1px solid var(--mr-line);
+}
+.mr-set:first-child {
+  padding-left: 0;
+}
+.mr-set.mr-end {
+  margin-left: auto;
+  padding-right: 0;
+  border-left: none;
+}
+.mr-roll .mr-set button[aria-pressed='true'] {
+  color: var(--mr-mint);
+  background: #354c48;
+}
+.mr-roll .mr-set .mr-play {
+  color: var(--mr-mint);
+}
+.mr-set time {
+  letter-spacing: 0.04em;
+  border: 1px solid #354348;
+  border-radius: 5px;
+  padding: 3px 7px;
+  color: var(--mr-mint);
+  font:
+    14px Consolas,
+    monospace;
+  background: var(--mr-well);
+}
+.mr-set label {
+  gap: 3px;
+  padding-left: 5px;
+  color: var(--mr-muted);
+}
+.mr-roll .mr-set select {
+  font-size: 12px;
+  appearance: auto;
+  border: 0;
+  color: #edf3f4;
+  padding: 3px;
+  background: var(--mr-well);
+  height: 26px;
+  cursor: pointer;
+}
+.mr-roll .mr-set .mr-export {
+  background: #39484d;
+  color: #e0f4ef;
+  padding: 0 8px;
+  gap: 5px;
+  margin-left: 4px;
+}
+.mr-help {
+  display: grid;
+  gap: 6px 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+  font-size: 12px;
+  line-height: 1.65;
+  color: #b4c1c8;
+  background: var(--mr-well);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--mr-line);
+}
+.mr-help b {
+  color: #e2efed;
+  margin-right: 5px;
+}
+.mr-tracks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(138px, 100%), 1fr));
+  gap: 6px;
+  padding: 8px;
+  background: #1c2428;
+}
+.mr-track {
+  gap: 1px;
+  padding: 3px;
+  background: #2a343a;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.mr-track[data-active='true'] {
+  background: color-mix(in srgb, var(--track) 12%, #202a2f);
+  border-color: color-mix(in srgb, var(--track) 70%, #263439);
+}
+.mr-track button,
+.mr-roll .mr-track button {
+  height: 23px;
+  min-width: 22px;
+  gap: 5px;
+  font:
+    600 11px/1 'Segoe UI',
+    'Microsoft Yahei UI',
+    sans-serif;
+  border-radius: 4px;
+}
+.mr-track .mr-track-name {
+  justify-content: flex-start;
+  padding: 0 4px;
+  color: var(--track);
+  font-size: 12px;
+  margin-right: auto;
+  min-width: 0;
+}
+.mr-track .mr-track-name i {
+  width: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--track);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--track) 35%, transparent);
+}
+.mr-track[data-muted='true'] .mr-track-name {
+  opacity: 0.6;
+}
+.mr-roll .mr-track button svg {
+  width: 13px;
+  height: 13px;
+}
+.mr-track .mr-mute[aria-pressed='true'] {
+  color: #271b19;
+  background: #ffa68d;
+}
+.mr-track .mr-solo[aria-pressed='true'] {
+  color: #172222;
+  background: #f4dc7f;
+}
+.mr-track button:last-child[aria-pressed='false'] {
+  opacity: 0.5;
+}
+.mr-overview {
+  background: #151e22;
+  border-block: 1px solid var(--mr-line);
+  height: 36px;
+  padding-right: var(--mr-bar);
+}
+.mr-overview span {
+  color: #d3e0e4;
+  width: 52px;
+  flex: none;
+  text-align: center;
+  font:
+    12px/1 Consolas,
+    monospace;
+}
+.mr-overview span small {
+  display: block;
+  color: #8fa2aa;
+  font-size: 9px;
+}
+.mr-overview svg {
+  width: 0;
+  height: 100%;
+  flex: auto;
+  cursor: ew-resize;
+}
+.mr-overview svg,
+.mr-grid {
+  touch-action: none;
+}
+.mr-work {
+  height: clamp(484px, 62dvh, 720px);
+  min-height: 0;
+  display: flex;
+}
+.mr-full .mr-work {
+  flex: 1;
+  min-height: 340px;
+}
+.mr-canvas {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.mr-grid {
+  display: block;
+  font:
+    11px Consolas,
+    monospace;
+}
+.mr-grid text {
+  pointer-events: none;
+}
+.mr-grid [data-track]:hover rect {
+  stroke-width: 1;
+  stroke: white;
+}
+.mr-grid [data-velocity]:hover {
+  fill: #fff;
+}
+.mr-vertical {
+  width: var(--mr-bar);
+  flex: none;
+  flex-direction: column;
+  background: #273136;
+  border-left: 1px solid var(--mr-line);
+  color: #98abb2;
+  gap: 3px;
+  padding: 2px 0 8px;
+}
+.mr-roll .mr-vertical button {
+  min-width: 0;
+  width: 21px;
+  height: 23px;
+}
+.mr-roll .mr-vertical input[type='range'] {
+  writing-mode: vertical-lr;
+  direction: ltr;
+  background: linear-gradient(to right, transparent 42%, #162125 42%, #162125 58%, transparent 58%);
+  padding: 0;
+  margin: 0;
+  width: 14px;
+  min-height: 0;
+  flex: 1;
+  cursor: ns-resize;
+  accent-color: #93a3a9;
+}
+.mr-roll .mr-vertical input[type='range']::-webkit-slider-thumb {
+  width: 10px;
+  height: 36px;
+  background: #75888e;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.mr-status {
+  padding: 7px 11px;
+  gap: 14px;
+  color: var(--mr-muted);
+  white-space: nowrap;
+  border-top: 1px solid var(--mr-line);
+  font-variant-numeric: tabular-nums;
+}
+.mr-status span:nth-child(3) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mr-status time {
+  margin-left: auto;
+}
+@container (max-width:720px) {
+  .mr-tools,
+  .mr-tracks {
+    padding: 6px;
+  }
+  .mr-set {
+    padding: 0 3px;
+    gap: 1px;
+  }
+  .mr-roll .mr-tools button {
+    min-width: 25px;
+    height: 25px;
+  }
+  .mr-set time {
+    font-size: 12px;
+  }
+  .mr-status {
+    font-size: 11px;
+    gap: 10px;
+    padding-inline: 7px;
+  }
+  .mr-status time {
+    display: none;
+  }
+}
+@container (max-width:580px) {
+  .mr-tracks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mr-tracks {
+    gap: 4px;
+  }
+  .mr-roll .mr-track button {
+    min-width: 21px;
+  }
+  .mr-set + .mr-set {
+    border-left: 0;
+  }
+  .mr-set {
+    padding: 0 2px;
+  }
+  .mr-track .mr-track-name {
+    font-size: 11px;
+  }
+  .mr-status {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .mr-status span:nth-child(3) {
+    flex-basis: 100%;
+  }
+  .mr-work {
+    height: 470px;
+  }
+}
+@container (max-width:325px) {
+  .mr-roll .mr-track button {
+    min-width: 18px;
+  }
+  .mr-roll .mr-track .mr-track-name {
+    font-size: 10px;
+    padding: 0;
+    gap: 3px;
+  }
+  .mr-track-name i {
+    display: none;
+  }
+}

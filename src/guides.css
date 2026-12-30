@@ -1,0 +1,229 @@
+.study-bar {
+  background: linear-gradient(110deg, #f3f0ff, #f6f8ff);
+  padding: 16px 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  color: #575779;
+  font-size: 13px;
+}
+.study-overview {
+  gap: 17px;
+  flex-wrap: wrap;
+}
+.study-overview > svg,
+.study-overview button,
+.study-overview b {
+  color: #6042c0;
+}
+.study-overview strong {
+  margin-left: -9px;
+  font-size: 15px;
+  color: #35324d;
+}
+.study-overview b {
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.study-overview button:hover,
+.guide-refs a:hover {
+  text-decoration: underline;
+}
+.study-bar p {
+  line-height: 1.75;
+  color: #646781;
+}
+.study-bar > p,
+.study-options {
+  margin-top: 8px;
+}
+.study-options {
+  justify-content: space-between;
+}
+.study-options .select {
+  background: white;
+  box-shadow: 0 1px 4px #483e8312;
+  padding: 0 11px;
+  gap: 7px;
+  color: #5d42bc;
+  white-space: nowrap;
+}
+.focus-text {
+  color: #62677d;
+  line-height: 1.55;
+  font-size: 12.5px;
+  text-wrap: pretty;
+}
+.studio-nav {
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.studio-nav .back {
+  margin: 0;
+}
+.guide-nav {
+  color: #65677a;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  gap: 4px;
+}
+.guide-nav .icon {
+  height: 27px;
+  width: 28px;
+}
+.guide {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.guide-label {
+  font-weight: 600;
+  color: #6246c1;
+  font-size: 13px;
+}
+.guide-label > span {
+  margin-left: auto;
+  color: #686d84;
+  background: #f4f5f9;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.guide h2 {
+  font-size: clamp(20px, 1.6vw, 25px);
+  letter-spacing: 0;
+  line-height: 1.45;
+  margin: 12px 0;
+}
+.study .guide > p {
+  font-size: 15px;
+  color: #42465c;
+  margin: 12px 0;
+}
+.guide-refs {
+  display: flex;
+  gap: 5px 16px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #6c7083;
+}
+.guide-refs a {
+  color: #6253ad;
+}
+.classification-source {
+  display: block;
+  width: fit-content;
+  padding: 4px 0;
+  color: #6253ad;
+  font-size: 12px;
+}
+.classification-source:hover {
+  text-decoration: underline;
+}
+.guide-tasks {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+.guide-audio {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px 18px;
+  margin-top: 16px;
+}
+.guide-audio h3 {
+  font-size: 14px;
+}
+.study .guide-audio p {
+  margin: 6px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.guide-audio .compare {
+  margin-top: 11px;
+}
+.guide-audio .btn[aria-pressed='true'] {
+  background: var(--violet);
+  color: white;
+}
+@media (max-width: 420px) {
+  .guide-audio {
+    padding: 13px;
+  }
+  .guide-audio .compare {
+    gap: 6px;
+  }
+  .guide-audio .btn {
+    padding: 0 9px;
+  }
+}
+.study .guide-tasks section {
+  background: #f4f1ff;
+  padding: 16px 19px;
+  border: 0;
+  border-radius: 14px;
+  color: #5a40b4;
+}
+.study .guide-tasks section:last-child {
+  background: #eef8f7;
+  color: #207469;
+}
+.study .guide-tasks h3 {
+  font-size: 15px;
+}
+.study .guide-tasks p {
+  margin: 7px 0 0;
+  line-height: 1.8;
+  color: #474961;
+}
+.genre-lesson summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--violet);
+  padding: 7px 0 16px;
+}
+.analysis-heading {
+  margin: 25px 0 12px;
+}
+@media (max-width: 720px) {
+  .study-bar {
+    padding: 13px;
+    font-size: 12px;
+    margin-bottom: 13px;
+  }
+  .study-overview {
+    gap: 9px 12px;
+  }
+  .study-overview strong {
+    margin-left: 0;
+    font-size: 13px;
+  }
+  .study-overview > svg,
+  .study-overview .spacer {
+    display: none;
+  }
+  .study-overview button {
+    margin-left: auto;
+  }
+  .study-options .select {
+    padding: 0 7px;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .guide-label {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .study .guide > p {
+    font-size: 14px;
+  }
+  .study .guide-tasks section {
+    padding: 14px;
+  }
+  .study .guide-tasks p {
+    font-size: 13.5px;
+  }
+}

@@ -1,0 +1,386 @@
+.imp-dialog {
+  --imp-accent: #7157e8;
+  --imp-ink: #202237;
+  --imp-muted: #676980;
+  --imp-line: #e7e6f0;
+  --imp-tint: #f7f5ff;
+  box-sizing: border-box;
+  width: min(570px, 100vw - 28px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--imp-ink);
+  font: inherit;
+  font-size: 14px;
+  box-shadow: 0 30px 100px #1c164944;
+}
+.imp-dialog::backdrop {
+  background: #1d193859;
+  backdrop-filter: blur(5px);
+}
+.imp-dialog * {
+  box-sizing: border-box;
+}
+.imp-dialog :is(h2, p, ul, fieldset, legend) {
+  padding: 0;
+  margin: 0;
+}
+.imp-dialog :is(button, input) {
+  font: inherit;
+}
+.imp-dialog button {
+  cursor: pointer;
+}
+.imp-dialog button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.imp-dialog :is(input, button):focus-visible {
+  outline: 2px solid var(--imp-accent);
+  outline-offset: 2px;
+}
+.imp-dialog svg {
+  flex: none;
+}
+.imp-dialog small {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--imp-muted);
+}
+.imp-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(824px, 100dvh - 40px);
+}
+.imp-head,
+.imp-foot {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+}
+.imp-head {
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px 20px 17px 26px;
+}
+.imp-head h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.imp-head p {
+  margin-top: 5px;
+  color: var(--imp-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.imp-head .icon {
+  flex: none;
+}
+.imp-body {
+  min-height: 0;
+  padding: 4px 26px 23px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.imp-body,
+.imp-results {
+  scrollbar-width: thin;
+  scrollbar-color: #d0cde2 transparent;
+}
+.imp-drop {
+  display: flex;
+  width: 100%;
+  padding: 22px 10px;
+  gap: 7px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1.5px dashed #bcaff8;
+  border-radius: 14px;
+  color: #5d46cc;
+  background: var(--imp-tint);
+  transition: background 0.15s ease;
+}
+.imp-drop svg {
+  margin-bottom: 3px;
+}
+.imp-drop span {
+  font-weight: 600;
+}
+.imp-drop[data-compact='true'] {
+  padding: 12px;
+  flex-direction: row;
+}
+.imp-drop[data-compact='true'] svg {
+  margin: 0;
+}
+.imp-drop:hover,
+.imp-drop[data-active='true'] {
+  background: #ece8ff;
+  border-color: var(--imp-accent);
+}
+.imp-dialog .imp-limits {
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 8px;
+  color: var(--imp-muted);
+}
+.imp-dialog .imp-alert {
+  background: #fff3f0;
+  color: #9f363b;
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+  line-height: 1.55;
+}
+.imp-alert button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+}
+.imp-dialog .imp-list {
+  margin-top: 14px;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.imp-list li {
+  border: 1px solid var(--imp-line);
+  padding: 4px 12px 10px;
+  border-radius: 13px;
+}
+.imp-file,
+.imp-owner,
+.imp-picker label,
+.imp-results button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.imp-file > svg {
+  color: var(--imp-accent);
+}
+.imp-file strong {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+}
+.imp-file strong,
+.imp-owner span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.imp-file .icon {
+  flex: none;
+  margin-right: -8px;
+}
+.imp-owner,
+.imp-results button {
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+.imp-dialog .imp-owner {
+  font-size: 13px;
+  max-width: 100%;
+  padding: 4px 1px;
+  color: #5841c2;
+  border-radius: 6px;
+}
+.imp-owner:hover {
+  background: var(--imp-tint);
+}
+.imp-picker {
+  margin-top: 7px;
+  padding: 5px;
+  border: 1px solid #d9d4f5;
+  border-radius: 10px;
+}
+.imp-picker label {
+  padding: 4px 9px;
+  color: var(--imp-muted);
+}
+.imp-dialog .imp-picker input {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 6px;
+  border: 0;
+  color: var(--imp-ink);
+  border-radius: 5px;
+}
+.imp-results {
+  overflow-y: auto;
+  max-height: 166px;
+  border-top: 1px solid var(--imp-line);
+  padding: 4px;
+  overscroll-behavior: contain;
+}
+.imp-results button {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--imp-ink);
+  overflow-wrap: anywhere;
+}
+.imp-results button:hover {
+  background: var(--imp-tint);
+}
+.imp-results button:first-child,
+.imp-results svg {
+  color: #5841c2;
+}
+.imp-results small {
+  display: block;
+  padding: 6px 10px;
+}
+.imp-fields {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+  padding: 7px 0 2px;
+}
+.imp-dialog .imp-fields input {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #dcdbe6;
+  border-radius: 8px;
+  color: var(--imp-ink);
+  font-size: 13px;
+}
+.imp-dialog .imp-method {
+  border: 0;
+  min-width: 0;
+  margin-top: 21px;
+}
+.imp-method legend {
+  font-weight: 600;
+}
+.imp-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+.imp-options label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: 6px 7px;
+  padding: 14px;
+  border: 1px solid var(--imp-line);
+  border-radius: 13px;
+  cursor: pointer;
+}
+.imp-options input {
+  accent-color: var(--imp-accent);
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0;
+  width: 15px;
+  height: 15px;
+}
+.imp-options label:has(input:checked) {
+  border-color: var(--imp-accent);
+  background: var(--imp-tint);
+  color: #5841c2;
+}
+.imp-options label:has(input:disabled) {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.imp-options small {
+  grid-column: 1 / -1;
+  align-self: start;
+}
+.imp-foot {
+  border-top: 1px solid var(--imp-line);
+  padding: 17px 26px;
+}
+.imp-foot small {
+  margin-right: auto;
+}
+.imp-foot .btn {
+  flex: none;
+}
+.imp-spinner {
+  animation: imp-turn 1s linear infinite;
+}
+@keyframes imp-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .imp-spinner {
+    animation: none;
+  }
+}
+@media (max-width: 520px), (max-height: 540px) {
+  .imp-dialog {
+    width: min(570px, 100vw - 18px);
+    border-radius: 16px;
+  }
+  .imp-panel {
+    max-height: calc(100dvh - 18px);
+  }
+  .imp-head {
+    padding: 14px 10px 9px 16px;
+  }
+  .imp-head h2 {
+    font-size: 18px;
+  }
+  .imp-head p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .imp-body {
+    padding: 4px 16px 16px;
+  }
+  .imp-options {
+    gap: 8px;
+  }
+  .imp-options label {
+    padding: 11px;
+  }
+  .imp-foot {
+    gap: 7px;
+    padding: 12px 16px;
+  }
+  .imp-foot .btn {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 410px) {
+  .imp-fields,
+  .imp-options {
+    grid-template-columns: 1fr;
+  }
+  .imp-foot {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .imp-foot small {
+    flex-basis: 100%;
+  }
+  .imp-owner,
+  .imp-results button {
+    min-height: 36px;
+  }
+}
